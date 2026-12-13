@@ -922,18 +922,24 @@ static void showCustomerTransactions(int customerSerial)
     const string accountScope = selectedAccount == 0
                                     ? "all your accounts"
                                     : "account " + to_string(selectedAccount);
-    cout << "Month filter (YYYY-MM, blank for all): ";
-    string monthFilter;
-    if (!getline(cin, monthFilter))
+    cout << "Start month (YYYY-MM, blank for any): ";
+    string startMonth;
+    if (!getline(cin, startMonth))
         return;
-    if (!monthFilter.empty() && !validYearMonth(monthFilter))
+    cout << "End month (YYYY-MM, blank for any): ";
+    string endMonth;
+    if (!getline(cin, endMonth))
+        return;
+    if ((!startMonth.empty() && !validYearMonth(startMonth)) ||
+        (!endMonth.empty() && !validYearMonth(endMonth)) ||
+        (!startMonth.empty() && !endMonth.empty() && endMonth < startMonth))
     {
-        cout << "Enter a month in YYYY-MM format, such as 2026-11.\n";
+        cout << "Enter valid YYYY-MM months and make sure the end is not before the start.\n";
         return;
     }
     cout << "Showing " << typeNames[typeFilter - 1] << " for " << accountScope;
-    if (!monthFilter.empty())
-        cout << " during " << monthFilter;
+    cout << " from " << (startMonth.empty() ? "any month" : startMonth)
+         << " through " << (endMonth.empty() ? "any month" : endMonth);
     cout << ".\n";
 
     vector<TransactionRecord> transactions = readTransactions();
@@ -963,9 +969,13 @@ static void showCustomerTransactions(int customerSerial)
                                  (typeFilter == 5 && transaction.type == "LOAN_PAYMENT");
         if (!matchesType)
             continue;
-        if (!monthFilter.empty() &&
+        if (!startMonth.empty() &&
             (transaction.timestamp == "unknown" ||
-             transaction.timestamp.substr(0, 7) != monthFilter))
+             transaction.timestamp.substr(0, 7) < startMonth))
+            continue;
+        if (!endMonth.empty() &&
+            (transaction.timestamp == "unknown" ||
+             transaction.timestamp.substr(0, 7) > endMonth))
             continue;
 
         const string from = transaction.fromAccount == 0 ? "-" :
@@ -980,8 +990,9 @@ static void showCustomerTransactions(int customerSerial)
     if (!found)
     {
         cout << "No " << typeNames[typeFilter - 1] << " were found for " << accountScope;
-        if (!monthFilter.empty())
-            cout << " during " << monthFilter;
+        if (!startMonth.empty() || !endMonth.empty())
+            cout << " from " << (startMonth.empty() ? "any month" : startMonth)
+                 << " through " << (endMonth.empty() ? "any month" : endMonth);
         cout << ".\n";
     }
 }
