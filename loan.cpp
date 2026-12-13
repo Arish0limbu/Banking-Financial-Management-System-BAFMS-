@@ -6,6 +6,7 @@
 #include <limits>
 #include <sstream>
 #include "include/account.h"
+#include "include/customer.h"
 #include "include/design.h"
 #include "include/loan.h"
 #include "include/transaction.h"
@@ -273,6 +274,7 @@ static void listLoans()
 {
     heading("|| LOAN REGISTER ||");
     vector<LoanRecord> loans = readLoans();
+    const map<int, string> customerNames = customerNamesBySerial();
     sort(loans.begin(), loans.end(),
          [](const LoanRecord &left, const LoanRecord &right)
          { return left.loanId < right.loanId; });
@@ -280,7 +282,8 @@ static void listLoans()
         cout << "No loan applications have been recorded.\n";
     else
     {
-        cout << left << setw(8) << "ID" << setw(12) << "CUSTOMER" << setw(14) << "PRINCIPAL"
+        cout << left << setw(8) << "ID" << setw(12) << "CUSTOMER" << setw(24) << "NAME"
+             << setw(14) << "PRINCIPAL"
              << setw(12) << "RATE" << setw(10) << "MONTHS" << setw(14) << "MONTHLY EST."
              << setw(14) << "OUTSTANDING" << "STATUS\n";
         line();
@@ -289,7 +292,9 @@ static void listLoans()
         {
             double monthlyPayment = 0.0;
             estimateLoanMonthlyPayment(loan, monthlyPayment);
+            const auto customerName = customerNames.find(loan.customerSerial);
             cout << left << setw(8) << loan.loanId << setw(12) << loan.customerSerial
+                 << setw(24) << (customerName == customerNames.end() ? "Unknown customer" : customerName->second)
                  << setw(14) << loan.principal << setw(12) << loan.annualRate
                  << setw(10) << loan.termMonths << setw(14) << monthlyPayment
                  << setw(14) << loanOutstandingBalance(loan) << loan.status << '\n';
