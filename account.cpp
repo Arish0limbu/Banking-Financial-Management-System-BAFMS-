@@ -261,6 +261,7 @@ static void listAccounts()
 {
     heading("|| BANK ACCOUNTS ||");
     vector<AccountRecord> accounts = readAccounts();
+    const map<int, string> customerNames = customerNamesBySerial();
     sort(accounts.begin(), accounts.end(),
          [](const AccountRecord &left, const AccountRecord &right)
          { return left.accountNumber < right.accountNumber; });
@@ -269,13 +270,18 @@ static void listAccounts()
     else
     {
         cout << left << setw(14) << "ACCOUNT" << setw(14) << "CUSTOMER SN"
-             << setw(14) << "TYPE" << setw(14) << "BALANCE" << "STATUS\n";
+             << setw(24) << "CUSTOMER NAME" << setw(14) << "TYPE"
+             << setw(14) << "BALANCE" << "STATUS\n";
         line();
         cout << fixed << setprecision(2);
         for (const AccountRecord &account : accounts)
+        {
+            const auto customerName = customerNames.find(account.customerSerial);
             cout << left << setw(14) << account.accountNumber << setw(14) << account.customerSerial
+                 << setw(24) << (customerName == customerNames.end() ? "Unknown customer" : customerName->second)
                  << setw(14) << account.accountType << setw(14) << account.balance
                  << (account.active ? "Active" : "Closed") << '\n';
+        }
     }
     ps();
 }
