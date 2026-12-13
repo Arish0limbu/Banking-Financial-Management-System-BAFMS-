@@ -1017,15 +1017,20 @@ static void showCustomerLoans(int customerSerial)
          << setw(14) << "MONTHLY EST." << setw(16) << "OUTSTANDING" << "STATUS\n";
     line();
     cout << fixed << setprecision(2);
+    double approvedMonthlyPaymentTotal = 0.0;
     for (const LoanRecord &loan : loans)
     {
         double monthlyPayment = 0.0;
-        estimateLoanMonthlyPayment(loan, monthlyPayment);
+        const bool hasEstimate = estimateLoanMonthlyPayment(loan, monthlyPayment);
+        if (loan.status == "Approved" && hasEstimate)
+            approvedMonthlyPaymentTotal += monthlyPayment;
         cout << left << setw(8) << loan.loanId << setw(14) << loan.principal
              << setw(10) << loan.annualRate << setw(8) << loan.termMonths
              << setw(14) << loan.amountPaid << setw(14) << monthlyPayment
              << setw(16) << loanOutstandingBalance(loan) << loan.status << '\n';
     }
+    cout << "Approved loans' estimated monthly payment total: "
+         << approvedMonthlyPaymentTotal << '\n';
 }
 
 void customerPortal(int customerSerial)
