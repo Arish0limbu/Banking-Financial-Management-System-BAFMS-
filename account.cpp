@@ -339,6 +339,13 @@ static void closeAccount()
         return;
     }
 
+    const map<int, string> customerNames = customerNamesBySerial();
+    const auto customerName = customerNames.find(found->customerSerial);
+    cout << "Account " << found->accountNumber << " | Customer " << found->customerSerial
+         << " (" << (customerName == customerNames.end() ? "Unknown customer" : customerName->second)
+         << ") | " << found->accountType << " | Balance: " << fixed << setprecision(2)
+         << found->balance << '\n';
+
     bool confirmed;
     if (!readconfirmation("Close account " + to_string(number) + "? (Y/N): ", confirmed))
         return;
