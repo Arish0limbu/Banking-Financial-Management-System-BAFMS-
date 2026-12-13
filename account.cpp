@@ -299,8 +299,12 @@ static void searchAccount()
         return;
     }
 
+    const map<int, string> customerNames = customerNamesBySerial();
+    const auto customerName = customerNames.find(account.customerSerial);
     cout << "Account number : " << account.accountNumber << '\n'
          << "Customer SN    : " << account.customerSerial << '\n'
+         << "Customer name  : "
+         << (customerName == customerNames.end() ? "Unknown customer" : customerName->second) << '\n'
          << "Type           : " << account.accountType << '\n'
          << fixed << setprecision(2) << "Balance        : " << account.balance << '\n'
          << "Status         : " << (account.active ? "Active" : "Closed") << '\n';
