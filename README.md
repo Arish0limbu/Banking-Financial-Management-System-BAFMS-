@@ -20,7 +20,7 @@ After administrator sign-in, the administrator menu provides:
 
 Reconciliation is read-only and assumes account balances started at zero. It lists stored balance differences and transaction references to missing accounts.
 
-The administrator account register shows each account's customer ID and customer name together, making it easier to distinguish accounts with similar numbers.
+The administrator account and loan registers show owner names beside customer IDs. Reconciliation discrepancy rows also include the owner name so staff can identify the affected customer quickly.
 
 Administrators can inspect one account's transaction history and filter it by transaction type and an inclusive month range (`YYYY-MM`); leave either month blank for an open-ended range. Customers can view history for all their accounts or select one account. Exported statement files are ignored by Git to keep local financial records out of commits.
 
