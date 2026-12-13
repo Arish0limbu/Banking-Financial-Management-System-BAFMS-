@@ -217,6 +217,7 @@ void showAccountReconciliation()
 {
     heading("|| ACCOUNT BALANCE RECONCILIATION ||");
     const vector<AccountRecord> accounts = readAccounts();
+    const map<int, string> customerNames = customerNamesBySerial();
     if (accounts.empty())
     {
         cout << "No account records are available to reconcile.\n";
@@ -256,7 +257,8 @@ void showAccountReconciliation()
     int matchedAccounts = 0;
     int mismatchedAccounts = 0;
     cout << left << setw(14) << "ACCOUNT" << setw(14) << "CUSTOMER SN"
-         << setw(16) << "LEDGER" << setw(16) << "STORED" << "DIFFERENCE\n";
+         << setw(24) << "CUSTOMER NAME" << setw(16) << "LEDGER"
+         << setw(16) << "STORED" << "DIFFERENCE\n";
     line();
     cout << fixed << setprecision(2);
     for (const auto &entry : accountByNumber)
@@ -270,7 +272,9 @@ void showAccountReconciliation()
             continue;
         }
         ++mismatchedAccounts;
+        const auto customerName = customerNames.find(account.customerSerial);
         cout << left << setw(14) << account.accountNumber << setw(14) << account.customerSerial
+             << setw(24) << (customerName == customerNames.end() ? "Unknown customer" : customerName->second)
              << setw(16) << ledgerBalance << setw(16) << account.balance << difference << '\n';
     }
     if (mismatchedAccounts == 0)
