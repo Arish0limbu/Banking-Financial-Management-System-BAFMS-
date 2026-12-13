@@ -271,6 +271,11 @@ bool exportAccountTransactionsCsv()
         return false;
     }
 
+    const string typeNames[] = {"all activity", "deposits", "withdrawals", "transfers", "loan payments"};
+    cout << "Exporting " << typeNames[typeFilter - 1] << " for account " << accountNumber
+         << " from " << (startMonth.empty() ? "any month" : startMonth) << " through "
+         << (endMonth.empty() ? "any month" : endMonth) << ".\n";
+
     vector<TransactionRecord> accountTransactions;
     for (const TransactionRecord &transaction : readTransactions())
     {
