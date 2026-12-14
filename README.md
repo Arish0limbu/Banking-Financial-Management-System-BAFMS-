@@ -60,6 +60,8 @@ Administrators can export loans belonging to one customer ID to `data/customer_<
 
 The employee register export includes employee contact details, monthly salary, and annual salary calculated as twelve monthly payments. Administrators can filter it to active or inactive staff; the filtered file is saved as `data/filtered_employee_register.csv`. Each export reports its row count and output path. Keep these files private; generated exports are ignored by Git.
 
+The employee register screen also lets administrators view all employees, active employees, or inactive employees.
+
 Administrators can also export employees for one job role to `data/role_filtered_employee_register.csv`; this file is also ignored by Git.
 
 Administrators can also export the loan portfolio for one status (pending, approved, rejected, or paid) to `data/filtered_loan_portfolio.csv`. The export is local and ignored by Git.
