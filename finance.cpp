@@ -189,11 +189,12 @@ void showReports()
         cout << "No active employees are registered.\n";
     else
     {
-        cout << left << setw(28) << "ROLE" << setw(12) << "EMPLOYEES" << "MONTHLY PAYROLL\n";
+        cout << left << setw(28) << "ROLE" << setw(12) << "EMPLOYEES"
+             << setw(20) << "MONTHLY PAYROLL" << "ANNUALIZED PAYROLL\n";
         line();
         for (const auto &entry : payrollByRole)
             cout << left << setw(28) << entry.first << setw(12) << entry.second.first
-                 << entry.second.second << '\n';
+                 << setw(20) << entry.second.second << entry.second.second * 12.0 << '\n';
     }
     cout << "Loan amounts use simple interest over the selected term.\n";
     cout << "\nMonthly transaction volume (records with timestamps):\n";
