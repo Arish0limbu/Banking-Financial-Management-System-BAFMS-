@@ -18,6 +18,8 @@ After administrator sign-in, the administrator menu provides:
 8. Data exports
 9. Logout
 
+Customer management search can look up a record by customer ID, full name, phone number, or email address. Name and email matches ignore capitalization.
+
 Reconciliation is read-only and assumes account balances started at zero. It lists stored balance differences and transaction references to missing accounts.
 
 The administrator account and loan registers show owner names beside customer IDs. Reconciliation discrepancy rows also include the owner name so staff can identify the affected customer quickly.
