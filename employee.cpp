@@ -340,11 +340,30 @@ static void listEmployees()
         cout << "No employees have been registered.\n";
     else
     {
+        int statusFilter;
+        cout << "1. All employees\n2. Active employees\n3. Inactive employees\n";
+        if (!readint("Show: ", statusFilter, 1, 3))
+        {
+            ps();
+            return;
+        }
+        vector<EmployeeRecord> visibleEmployees;
+        for (const EmployeeRecord &employee : employees)
+            if (statusFilter == 1 ||
+                (statusFilter == 2 && employee.active) ||
+                (statusFilter == 3 && !employee.active))
+                visibleEmployees.push_back(employee);
+        if (visibleEmployees.empty())
+        {
+            cout << "No employees match that status.\n";
+            ps();
+            return;
+        }
         cout << left << setw(8) << "ID" << setw(26) << "NAME" << setw(8) << "AGE"
              << setw(14) << "PHONE" << setw(20) << "ROLE" << setw(14) << "SALARY" << "STATUS\n";
         line();
         cout << fixed << setprecision(2);
-        for (const EmployeeRecord &employee : employees)
+        for (const EmployeeRecord &employee : visibleEmployees)
             cout << left << setw(8) << employee.employeeId << setw(26) << employee.name
                  << setw(8) << employee.age << setw(14) << employee.phone
                  << setw(20) << employee.role << setw(14) << employee.salary
