@@ -394,6 +394,24 @@ static void makeRepayment()
         return;
     }
 
+    const map<int, string> customerNames = customerNamesBySerial();
+    const auto customerName = customerNames.find(found->customerSerial);
+    cout << fixed << setprecision(2)
+         << "Review loan payment: " << amount << '\n'
+         << "Loan " << found->loanId << " | Customer " << found->customerSerial
+         << " (" << (customerName == customerNames.end() ? "Unknown customer" : customerName->second)
+         << ") | Outstanding " << outstanding << '\n'
+         << "Payment account " << accountNumber << " | Available balance " << account.balance << '\n';
+    bool confirmed;
+    if (!readconfirmation("Proceed with this loan payment? (Y/N): ", confirmed))
+        return;
+    if (!confirmed)
+    {
+        cout << "Loan payment cancelled.\n";
+        ps();
+        return;
+    }
+
     vector<LoanRecord> originalLoans = loans;
     found->amountPaid += amount;
     if (totalDue(*found) - found->amountPaid <= 0.005)
