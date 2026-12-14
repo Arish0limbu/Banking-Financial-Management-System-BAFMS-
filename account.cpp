@@ -269,12 +269,31 @@ static void listAccounts()
         cout << "No accounts have been opened yet.\n";
     else
     {
+        int statusFilter;
+        cout << "1. All accounts\n2. Active accounts\n3. Closed accounts\n";
+        if (!readint("Show: ", statusFilter, 1, 3))
+        {
+            ps();
+            return;
+        }
+        vector<AccountRecord> visibleAccounts;
+        for (const AccountRecord &account : accounts)
+            if (statusFilter == 1 ||
+                (statusFilter == 2 && account.active) ||
+                (statusFilter == 3 && !account.active))
+                visibleAccounts.push_back(account);
+        if (visibleAccounts.empty())
+        {
+            cout << "No accounts match that status.\n";
+            ps();
+            return;
+        }
         cout << left << setw(14) << "ACCOUNT" << setw(14) << "CUSTOMER SN"
              << setw(24) << "CUSTOMER NAME" << setw(14) << "TYPE"
              << setw(14) << "BALANCE" << "STATUS\n";
         line();
         cout << fixed << setprecision(2);
-        for (const AccountRecord &account : accounts)
+        for (const AccountRecord &account : visibleAccounts)
         {
             const auto customerName = customerNames.find(account.customerSerial);
             cout << left << setw(14) << account.accountNumber << setw(14) << account.customerSerial
