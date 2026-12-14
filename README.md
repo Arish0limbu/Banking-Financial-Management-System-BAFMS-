@@ -50,7 +50,7 @@ Administrators can export transactions involving one account to `data/account_<n
 
 The export menu can create a filtered transaction ledger by type and inclusive month range at `data/filtered_transaction_ledger.csv`. Leave the start or end month blank to make that side of the range open. This generated file is ignored by Git.
 
-Active employee counts and monthly payroll totals are also grouped by job role in the analytics report.
+Active employee counts and monthly payroll totals are grouped by job role in the analytics report, which also shows annualized payroll totals for each role and for the whole system.
 
 Administrators can save that summary to `data/payroll_by_role.csv`, which contains active headcount, monthly payroll, and annualized payroll for each role. Generated exports are ignored by Git.
 
