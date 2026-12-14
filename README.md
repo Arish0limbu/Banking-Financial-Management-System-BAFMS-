@@ -66,6 +66,8 @@ The employee register export includes employee contact details, monthly salary, 
 
 The employee register screen also lets administrators view all employees, active employees, or inactive employees.
 
+Searching for an employee by ID shows both monthly and annual salary amounts.
+
 Administrators can also export employees for one job role to `data/role_filtered_employee_register.csv`; this file is also ignored by Git.
 
 Administrators can also export the loan portfolio for one status (pending, approved, rejected, or paid) to `data/filtered_loan_portfolio.csv`. The export is local and ignored by Git.

@@ -384,6 +384,7 @@ static void searchEmployee()
                  << "\nAge: " << employee.age << "\nPhone: " << employee.phone
                  << "\nRole: " << employee.role << "\nMonthly salary: "
                  << fixed << setprecision(2) << employee.salary
+                 << "\nAnnual salary: " << employee.salary * 12.0
                  << "\nStatus: " << (employee.active ? "Active" : "Inactive") << '\n';
             ps();
             return;
