@@ -1433,24 +1433,52 @@ void viewcustomer()
 
 void searchcustomer()
 {
-    string name, phone, nline;
-    bool found = false;
+    int searchType, customerSerial = 0;
+    string searchValue, nline;
     cls();
     heading("|| CUSTOMER SEARCH RESULT ||", 120);
-    cout << "Enter Customer Name: ";
-    getline(cin >> ws, name);
-    cout << "Enter Phone Number: ";
-    getline(cin >> ws, phone);
-    const string normalizedPhone = normalizeCustomerPhone(phone);
-    if (!normalizedPhone.empty())
-        phone = normalizedPhone;
-    if (!validname(name) || !validphone(phone))
-    {
-        cout << "Enter the customer's full name and a valid 97/98 phone number.\n";
-        ps();
+    cout << "1. Customer ID\n2. Full name\n3. Phone number\n4. Email address\n";
+    if (!readint("Search by: ", searchType, 1, 4))
         return;
+
+    if (searchType == 1)
+    {
+        if (!readint("Customer ID: ", customerSerial, 1, 2147483647))
+            return;
     }
-    name = lowercase(name);
+    else
+    {
+        const string prompts[] = {"", "", "Full name: ", "Phone number: ", "Email address: "};
+        cout << prompts[searchType];
+        if (!getline(cin >> ws, searchValue))
+            return;
+        if (searchType == 2 && !validname(searchValue))
+        {
+            cout << "Enter the customer's full name using letters and single spaces.\n";
+            ps();
+            return;
+        }
+        if (searchType == 3)
+        {
+            const string normalizedPhone = normalizeCustomerPhone(searchValue);
+            if (!normalizedPhone.empty())
+                searchValue = normalizedPhone;
+            if (!validphone(searchValue))
+            {
+                cout << "Enter a valid 97/98 phone number.\n";
+                ps();
+                return;
+            }
+        }
+        if (searchType == 4 && !validgmail(searchValue))
+        {
+            cout << "Enter a valid Gmail address.\n";
+            ps();
+            return;
+        }
+    }
+
+    const string normalizedValue = lowercase(searchValue);
     ifstream file("data/customer.txt");
     if (!file.is_open())
     {
@@ -1464,23 +1492,33 @@ void searchcustomer()
         cout << " SN |        CUSTOMER NAME        | AGE | ADDRESS (City-Ward,District,Country) | PHONE NUMBER |         GMAIL          |" << endl;
         line(120);
     }
+    size_t matchCount = 0;
     while (getline(file, nline))
     {
         Customer customer{};
         if (!readCustomerLine(nline, customer))
             continue;
-        if (lowercase(customer.name) == name && customer.phone == phone)
+        const bool matches =
+            (searchType == 1 && customer.sn == customerSerial) ||
+            (searchType == 2 && lowercase(customer.name) == normalizedValue) ||
+            (searchType == 3 && customer.phone == searchValue) ||
+            (searchType == 4 && lowercase(customer.gmail) == normalizedValue);
+        if (matches)
         {
             cout << nline << '\n';
-            found = true;
+            ++matchCount;
         }
     }
     line(120);
+    if (file.bad())
+        cout << "Error reading customer file.\n";
     file.close();
-    if (!found)
+    if (matchCount == 0)
     {
         centertxt("Customer Not Found.....!", 120);
     }
+    else
+        cout << "Matching customers: " << matchCount << '\n';
     ps();
 }
 
