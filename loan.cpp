@@ -282,13 +282,31 @@ static void listLoans()
         cout << "No loan applications have been recorded.\n";
     else
     {
+        int statusFilter;
+        cout << "1. All applications\n2. Pending\n3. Approved\n4. Rejected\n5. Paid\n";
+        if (!readint("Show: ", statusFilter, 1, 5))
+        {
+            ps();
+            return;
+        }
+        const string statuses[] = {"", "Pending", "Approved", "Rejected", "Paid"};
+        vector<LoanRecord> visibleLoans;
+        for (const LoanRecord &loan : loans)
+            if (statusFilter == 1 || loan.status == statuses[statusFilter - 1])
+                visibleLoans.push_back(loan);
+        if (visibleLoans.empty())
+        {
+            cout << "No loan applications match that status.\n";
+            ps();
+            return;
+        }
         cout << left << setw(8) << "ID" << setw(12) << "CUSTOMER" << setw(24) << "NAME"
              << setw(14) << "PRINCIPAL"
              << setw(12) << "RATE" << setw(10) << "MONTHS" << setw(14) << "MONTHLY EST."
              << setw(14) << "OUTSTANDING" << "STATUS\n";
         line();
         cout << fixed << setprecision(2);
-        for (const LoanRecord &loan : loans)
+        for (const LoanRecord &loan : visibleLoans)
         {
             double monthlyPayment = 0.0;
             estimateLoanMonthlyPayment(loan, monthlyPayment);
