@@ -443,8 +443,11 @@ static void makeRepayment()
         ps();
         return;
     }
-    cout << "Payment recorded. Remaining loan balance: "
-         << fixed << setprecision(2) << loanOutstandingBalance(*found) << '\n';
+    cout << fixed << setprecision(2)
+         << "Payment recorded for loan " << found->loanId << ": " << amount
+         << " | Payment account " << accountNumber << " new balance: " << account.balance - amount
+         << " | Loan remaining: " << loanOutstandingBalance(*found)
+         << " | Status: " << found->status << '\n';
     ps();
 }
 
