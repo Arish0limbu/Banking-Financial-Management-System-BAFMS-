@@ -54,6 +54,8 @@ Administrators can save that summary to `data/payroll_by_role.csv`, which contai
 
 The loan portfolio export is saved to `data/loan_portfolio.csv` and contains each loan's customer ID and name, principal, rate, term, estimated monthly payment, paid amount, outstanding balance, and status. The estimated monthly amount divides the simple-interest total evenly across the term and rounds to cents; the final installment may differ slightly. A missing customer record is labeled `Unknown customer`. Generated exports are ignored by Git.
 
+The administrator loan register can be filtered to pending, approved, rejected, or paid applications, or show every application.
+
 Administrators can export loans belonging to one customer ID to `data/customer_<id>_loan_portfolio.csv`. Unknown customer IDs are rejected, while customers with no loans receive a header-only export. The application reports the row count and path; these files are ignored by Git.
 
 The employee register export includes employee contact details, monthly salary, and annual salary calculated as twelve monthly payments. Administrators can filter it to active or inactive staff; the filtered file is saved as `data/filtered_employee_register.csv`. Each export reports its row count and output path. Keep these files private; generated exports are ignored by Git.
