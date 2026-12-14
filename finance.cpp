@@ -181,7 +181,8 @@ void showReports()
          << "Paid loan applications      : " << paidLoans << '\n'
          << "Transactions recorded        : " << transactions.size() << '\n'
          << "Active employees             : " << activeEmployees << " / " << employees.size() << '\n'
-         << "Monthly payroll              : " << monthlyPayroll << '\n';
+         << "Monthly payroll              : " << monthlyPayroll << '\n'
+         << "Annualized payroll           : " << monthlyPayroll * 12.0 << '\n';
     line();
     cout << "Active payroll by role:\n";
     if (payrollByRole.empty())
