@@ -22,6 +22,8 @@ Customer management search can look up a record by customer ID, full name, phone
 
 Reconciliation is read-only and assumes account balances started at zero. It lists stored balance differences and transaction references to missing accounts.
 
+Before a transfer is posted, the administrator reviews both account owners and current balances, then confirms the transfer. The receipt shows the new balances for both accounts.
+
 The administrator account and loan registers show owner names beside customer IDs. Reconciliation discrepancy rows also include the owner name so staff can identify the affected customer quickly.
 
 The administrator account register can be limited to active accounts, closed accounts, or all accounts.
