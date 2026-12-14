@@ -610,7 +610,10 @@ static void transferFunds()
         ps();
         return;
     }
-    cout << "Transfer completed successfully.\n";
+    cout << fixed << setprecision(2)
+         << "Transfer completed. Source account " << sourceNumber << " new balance: "
+         << source->balance << " | Destination account " << destinationNumber
+         << " new balance: " << destination->balance << '\n';
     ps();
 }
 
