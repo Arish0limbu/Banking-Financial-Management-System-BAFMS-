@@ -8,6 +8,7 @@
 #include <limits>
 #include <sstream>
 #include "include/account.h"
+#include "include/customer.h"
 #include "include/design.h"
 #include "include/transaction.h"
 
@@ -563,6 +564,27 @@ static void transferFunds()
     if (source->balance < amount)
     {
         cout << "Insufficient funds in the source account.\n";
+        ps();
+        return;
+    }
+
+    const map<int, string> customerNames = customerNamesBySerial();
+    const auto sourceName = customerNames.find(source->customerSerial);
+    const auto destinationName = customerNames.find(destination->customerSerial);
+    cout << fixed << setprecision(2)
+         << "Review transfer: " << amount << '\n'
+         << "From account " << source->accountNumber << " | Customer " << source->customerSerial
+         << " (" << (sourceName == customerNames.end() ? "Unknown customer" : sourceName->second)
+         << ") | Balance " << source->balance << '\n'
+         << "To account   " << destination->accountNumber << " | Customer " << destination->customerSerial
+         << " (" << (destinationName == customerNames.end() ? "Unknown customer" : destinationName->second)
+         << ") | Balance " << destination->balance << '\n';
+    bool confirmed;
+    if (!readconfirmation("Proceed with this transfer? (Y/N): ", confirmed))
+        return;
+    if (!confirmed)
+    {
+        cout << "Transfer cancelled.\n";
         ps();
         return;
     }
