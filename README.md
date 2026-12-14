@@ -60,6 +60,8 @@ The administrator loan register can be filtered to pending, approved, rejected, 
 
 Administrators can export loans belonging to one customer ID to `data/customer_<id>_loan_portfolio.csv`. Unknown customer IDs are rejected, while customers with no loans receive a header-only export. The application reports the row count and path; these files are ignored by Git.
 
+Before a loan repayment, the administrator reviews the customer, outstanding loan amount, and payment account balance, then confirms. The receipt shows the payment, new account balance, remaining loan amount, and loan status.
+
 The employee register export includes employee contact details, monthly salary, and annual salary calculated as twelve monthly payments. Administrators can filter it to active or inactive staff; the filtered file is saved as `data/filtered_employee_register.csv`. Each export reports its row count and output path. Keep these files private; generated exports are ignored by Git.
 
 The employee register screen also lets administrators view all employees, active employees, or inactive employees.
